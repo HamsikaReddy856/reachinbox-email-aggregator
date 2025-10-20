@@ -1,0 +1,534 @@
+{
+	"info": {
+		"_postman_id": "reachinbox-api-collection",
+		"name": "ReachInbox API",
+		"description": "Complete API collection for ReachInbox Email Aggregator with AI-powered categorization and RAG replies",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health & Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Basic health check endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "Detailed Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/admin/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"health"
+							]
+						},
+						"description": "Detailed health check with service status"
+					},
+					"response": []
+				},
+				{
+					"name": "Configuration Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/admin/config",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"config"
+							]
+						},
+						"description": "Get configuration status without sensitive data"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "List All Accounts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/accounts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts"
+							]
+						},
+						"description": "Get list of all configured IMAP accounts"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/accounts/{{account_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"{{account_id}}"
+							]
+						},
+						"description": "Get details for a specific account"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/accounts/{{account_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"{{account_id}}",
+								"status"
+							]
+						},
+						"description": "Get connection status for a specific account"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account Emails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/accounts/{{account_id}}/emails?limit=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"{{account_id}}",
+								"emails"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Get emails for a specific account"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Emails",
+			"item": [
+				{
+					"name": "List Emails (Paginated)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails?page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get paginated list of emails"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Emails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails/search?q=interested&page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "interested"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Search emails with full-text search"
+					},
+					"response": []
+				},
+				{
+					"name": "Search with Filters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails/search?q=demo&account={{account_id}}&folder=INBOX&category=Interested&page=1&size=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "demo"
+								},
+								{
+									"key": "account",
+									"value": "{{account_id}}"
+								},
+								{
+									"key": "folder",
+									"value": "INBOX"
+								},
+								{
+									"key": "category",
+									"value": "Interested"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Search emails with multiple filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Email by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails/{{email_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"{{email_id}}"
+							]
+						},
+						"description": "Get specific email by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Email Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"category\": \"Interested\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/emails/{{email_id}}/category",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"{{email_id}}",
+								"category"
+							]
+						},
+						"description": "Update email category"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Email",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails/{{email_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"{{email_id}}"
+							]
+						},
+						"description": "Delete email by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Email Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/emails/stats/overview",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"stats",
+								"overview"
+							]
+						},
+						"description": "Get email statistics and aggregations"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AI Features",
+			"item": [
+				{
+					"name": "Suggest Reply (RAG)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/emails/{{email_id}}/suggest-reply",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"emails",
+								"{{email_id}}",
+								"suggest-reply"
+							]
+						},
+						"description": "Generate AI-powered reply suggestion using RAG"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Reconnect Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountId\": \"{{account_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/reconnect-account",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"reconnect-account"
+							]
+						},
+						"description": "Force reconnect for a specific IMAP account"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Webhook",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/test-webhook",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"test-webhook"
+							]
+						},
+						"description": "Test webhook functionality (Slack and generic webhook)"
+					},
+					"response": []
+				},
+				{
+					"name": "Force Sync All Accounts",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/force-sync",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"force-sync"
+							]
+						},
+						"description": "Force sync for all configured accounts"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "account_id",
+			"value": "account_1",
+			"type": "string"
+		},
+		{
+			"key": "email_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
